@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { allProjects, allPosts, allLogs } from "content-collections";
+import { allPosts, allLogs } from "content-collections";
 import { siteConfig } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -54,12 +54,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  const projectPages = allProjects.map((project) => ({
-    url: `${baseUrl}/projects/${project.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  return [...staticPages, ...writingPages, ...logPages, ...projectPages];
+  return [...staticPages, ...writingPages, ...logPages];
 }

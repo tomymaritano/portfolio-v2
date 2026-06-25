@@ -3,18 +3,6 @@ import { compileMDX } from "@content-collections/mdx";
 import remarkGfm from "remark-gfm";
 import { z } from "zod";
 
-const projectSchema = z.object({
-  slug: z.string(),
-  name: z.string(),
-  tagline: z.string(),
-  status: z.enum(["live", "archived", "learning", "experiment"]),
-  topics: z.array(z.string()),
-  complexity: z.enum(["foundational", "intermediate", "advanced"]),
-  image: z.string().optional(),
-  featured: z.boolean().optional().default(false),
-  content: z.string(),
-});
-
 const postSchema = z.object({
   slug: z.string(),
   title: z.string(),
@@ -34,22 +22,6 @@ const logSchema = z.object({
   tags: z.array(z.string()).default([]),
   generated: z.boolean().default(true),
   content: z.string(),
-});
-
-const projects = defineCollection({
-  name: "projects",
-  directory: "src/content/projects",
-  include: "**/*.mdx",
-  schema: projectSchema,
-  transform: async (document, context) => {
-    const mdx = await compileMDX(context, document, {
-      remarkPlugins: [remarkGfm],
-    });
-    return {
-      ...document,
-      mdx,
-    };
-  },
 });
 
 const posts = defineCollection({
@@ -104,5 +76,5 @@ const logs = defineCollection({
 });
 
 export default defineConfig({
-  collections: [projects, posts, logs],
+  collections: [posts, logs],
 });
