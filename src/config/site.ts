@@ -10,8 +10,8 @@ export const siteConfig = {
   name: "Tomás Maritano",
   firstName: "Tomás",
   lastName: "Maritano",
-  role: "Product Engineer",
-  tagline: "Product engineer and writer. I build software and write about the decisions behind it.",
+  role: "Fullstack Product Engineer",
+  tagline: "Fullstack Product Engineer. I turn ambiguous requirements into reliable systems — frontend to infra, with AI woven in.",
   location: "Buenos Aires, Argentina",
 
   // Contact
@@ -28,7 +28,7 @@ export const siteConfig = {
   // Site Meta
   meta: {
     title: "Tomás Maritano",
-    description: "Product engineer and writer. Fintech, developer tools, and interfaces that get out of the way.",
+    description: "Fullstack Product Engineer. React, Next.js, Node.js, PostgreSQL, AWS, and AI systems — building reliable products end to end.",
     domain: "https://tomasmaritano.com",
     image: "/og-image.png",
     locale: "en_US",

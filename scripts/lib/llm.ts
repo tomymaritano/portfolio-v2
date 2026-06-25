@@ -14,7 +14,7 @@ export type Provider = "github" | "claude";
 
 const GITHUB_ENDPOINT = "https://models.github.ai/inference/chat/completions";
 const GITHUB_MODEL_DEFAULT = "openai/gpt-4o-mini";
-const CLAUDE_MODEL_DEFAULT = "claude-opus-4-7";
+const CLAUDE_MODEL_DEFAULT = "claude-haiku-4-5-20251001";
 
 interface GenerateOpts {
   activity: Activity;
@@ -209,6 +209,21 @@ VOICE RULES:
 - First person, present tense, dry. No emojis.
 `;
 
+export function buildClaudeRequest(
+  model: string,
+  systemPrompt: string,
+  userContent: string,
+): Anthropic.MessageStreamParams {
+  return {
+    model,
+    max_tokens: 1024,
+    system: [
+      { type: "text", text: systemPrompt, cache_control: { type: "ephemeral" } },
+    ],
+    messages: [{ role: "user", content: userContent }],
+  };
+}
+
 async function generateWithClaude(opts: GenerateOpts): Promise<GeneratedEntry | null> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY not set");
@@ -217,25 +232,10 @@ async function generateWithClaude(opts: GenerateOpts): Promise<GeneratedEntry | 
   const model = process.env.CLAUDE_MODEL || CLAUDE_MODEL_DEFAULT;
   const systemPrompt = buildSystemPrompt(opts.voiceGuide, CLAUDE_OUTPUT_INSTRUCTIONS);
 
-  const stream = await client.messages.stream({
-    model,
-    max_tokens: 1024,
-    thinking: { type: "adaptive" },
-    output_config: { effort: "low" },
-    system: [
-      {
-        type: "text",
-        text: systemPrompt,
-        cache_control: { type: "ephemeral" },
-      },
-    ],
-    messages: [
-      {
-        role: "user",
-        content: `Date: ${opts.date}\n\nActivity:\n\n${formatForPrompt(opts.activity)}`,
-      },
-    ],
-  });
+  const userContent = `Date: ${opts.date}\n\nActivity:\n\n${formatForPrompt(opts.activity)}`;
+  const stream = await client.messages.stream(
+    buildClaudeRequest(model, systemPrompt, userContent),
+  );
 
   const final = await stream.finalMessage();
   const text = final.content
