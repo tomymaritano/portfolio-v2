@@ -10,8 +10,8 @@ export const siteConfig = {
   name: "Tomás Maritano",
   firstName: "Tomás",
   lastName: "Maritano",
-  role: "Product Engineer",
-  tagline: "Product engineer and writer. I build software and write about the decisions behind it.",
+  role: "Fullstack Product Engineer",
+  tagline: "Fullstack Product Engineer. I turn ambiguous requirements into reliable systems — frontend to infra, with AI woven in.",
   location: "Buenos Aires, Argentina",
 
   // Contact

@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { Experience } from "@/components/experience";
+import { Skills } from "@/components/skills";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Tomás Maritano — product engineer and writer based in Buenos Aires.",
+  description: "Tomás Maritano — Fullstack Product Engineer based in Buenos Aires.",
 };
-
-const bio = [
-  { year: "2017", text: "Started building client sites at Su Web Express in Buenos Aires." },
-  { year: "2020", text: "Moved to Copenhagen. Frontend at Wolt." },
-  { year: "2022", text: "Full-stack engineer at Grandvalira in Andorra — tourism tech." },
-  { year: "2023", text: "Senior frontend at Valere Realms — Web3." },
-  { year: "2024", text: "Frontend at Unicoin — crypto and fintech." },
-  { year: "2026", text: "Frontend & Design Engineer at Psynth — clinical AI." },
-];
 
 const sectionHeading =
   "m-0 mb-5 border-b border-border pb-2.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground";
@@ -27,8 +20,9 @@ export default function AboutPage() {
     <main className="mx-auto min-h-[calc(100vh-80px)] max-w-[720px] px-5 pt-12 pb-24 md:px-8">
       <section className="mb-16">
         <p className="m-0 max-w-[60ch] font-serif text-[1.25rem] leading-[1.45] text-foreground sm:text-[1.375rem]">
-          Product engineer and writer based in Buenos Aires. I build software and write
-          about the decisions behind it.
+          Fullstack Product Engineer based in Buenos Aires. I build production
+          systems end to end — frontend, backend, infra — and write about the
+          decisions behind them.
         </p>
       </section>
 
@@ -45,20 +39,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mb-14">
-        <h2 className={sectionHeading}>Bio</h2>
-        <div className="flex flex-col gap-3">
-          {bio.map(({ year, text }) => (
-            <div
-              key={year}
-              className="grid grid-cols-[56px_1fr] items-baseline gap-3 sm:grid-cols-[64px_1fr] sm:gap-4"
-            >
-              <span className="font-mono text-[0.75rem] text-[var(--text-subtle)]">{year}</span>
-              <span className="font-serif text-base leading-[1.5] text-muted-foreground">{text}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Experience />
+      <Skills />
 
       <section className="mb-14">
         <h2 className={sectionHeading}>What I think about</h2>
