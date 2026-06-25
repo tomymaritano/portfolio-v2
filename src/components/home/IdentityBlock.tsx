@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { resume } from "@/config/resume";
+import { DownloadCv } from "@/components/download-cv";
 
 export function IdentityBlock() {
   return (
@@ -16,6 +17,7 @@ export function IdentityBlock() {
       <p className="m-0 font-mono text-[0.75rem] tracking-[0.02em] text-[var(--text-subtle)]">
         {resume.stack.join(" · ")}
       </p>
+      <div className="mt-5"><DownloadCv /></div>
     </section>
   );
 }

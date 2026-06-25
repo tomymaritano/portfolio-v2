@@ -3,6 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Experience } from "@/components/experience";
 import { Skills } from "@/components/skills";
+import { DownloadCv } from "@/components/download-cv";
 
 export const metadata: Metadata = {
   title: "About",
@@ -25,6 +26,8 @@ export default function AboutPage() {
           decisions behind them.
         </p>
       </section>
+
+      <div className="mb-16"><DownloadCv /></div>
 
       <section className="mb-14">
         <h2 className={sectionHeading}>Now</h2>
