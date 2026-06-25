@@ -51,6 +51,9 @@ describe("makeUrlTransform", () => {
     expect(t("https://example.com", "href")).toBe("https://example.com");
     expect(t("#section", "href")).toBe("#section");
   });
+  it("leaves protocol-relative URLs untouched", () => {
+    expect(t("//cdn.example.com/x.png", "src")).toBe("//cdn.example.com/x.png");
+  });
 });
 
 describe("getPinnedRepos", () => {

@@ -52,7 +52,7 @@ export function mapPinnedNode(node: unknown): RepoCard {
 
 export function makeUrlTransform(owner: string, repo: string, branch: string) {
   return (url: string, key?: string): string => {
-    if (!url || /^(https?:|mailto:|#|data:)/.test(url)) return url;
+    if (!url || /^(https?:|mailto:|#|data:|\/\/)/.test(url)) return url;
     const clean = url.replace(/^\.\//, "").replace(/^\//, "");
     return key === "src"
       ? `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${clean}`

@@ -9,6 +9,8 @@ interface SelectedRepo {
 export function SelectedWork({ repos, limit = 3 }: { repos: SelectedRepo[]; limit?: number }) {
   const featured = repos.slice(0, limit);
 
+  if (featured.length === 0) return null;
+
   return (
     <section className="mb-16">
       <header className="mb-6 flex items-baseline justify-between border-b border-border pb-3">

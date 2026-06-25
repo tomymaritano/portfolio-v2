@@ -4,7 +4,7 @@ import { getPinnedRepos, getRepoDetail, getReadme } from "@/lib/github-repos";
 import { Readme } from "@/components/readme";
 
 export const revalidate = 3600;
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -30,7 +30,7 @@ export default async function ProjectPage({ params }: Props) {
   const readme = await getReadme(repo.owner, repo.slug);
 
   return (
-    <main className="mx-auto min-h-screen max-w-[720px] px-5 pt-12 pb-24 md:px-8">
+    <main className="mx-auto min-h-[calc(100vh-80px)] max-w-[720px] px-5 pt-12 pb-24 md:px-8">
       <Link
         href="/projects"
         className="mb-10 inline-block font-mono text-[0.75rem] tracking-[0.02em] text-(--text-subtle) transition-colors hover:text-foreground"
