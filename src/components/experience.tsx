@@ -21,11 +21,14 @@ export function Experience() {
             </header>
             <ul className="m-0 ml-5 list-disc">
               {job.bullets.map((b) => (
-                <li key={b} className="mb-1 font-serif text-[0.95rem] leading-[1.5] text-muted-foreground">
+                <li key={b} className="mb-1 font-serif text-[0.95rem] leading-normal text-muted-foreground">
                   {b}
                 </li>
               ))}
             </ul>
+            <p className="mt-2 font-mono text-[0.6875rem] leading-[1.6] text-(--text-subtle)">
+              {job.tech.join(" · ")}
+            </p>
           </article>
         ))}
       </div>
