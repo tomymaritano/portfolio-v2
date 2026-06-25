@@ -32,6 +32,14 @@ function shortMessage(msg: string): string {
   return firstLine.slice(0, COMMIT_TRUNCATE - 1) + "…";
 }
 
+export function isEligibleRepo(repo: {
+  owner: { login: string };
+  fork: boolean;
+  archived: boolean;
+}): boolean {
+  return !repo.fork && !repo.archived;
+}
+
 export async function fetchActivity(opts: {
   username: string;
   token: string;
@@ -47,26 +55,24 @@ export async function fetchActivity(opts: {
   const allRepos = await octokit.paginate(octokit.repos.listForAuthenticatedUser, {
     per_page: 100,
     sort: "pushed",
-    affiliation: "owner",
+    affiliation: "owner,collaborator,organization_member",
     visibility: includePrivate ? "all" : "public",
   });
 
-  const ownedNonForks = allRepos.filter(
-    (r) => r.owner.login === username && !r.fork && !r.archived
-  );
+  const eligible = allRepos.filter(isEligibleRepo);
 
   const since = windowStart.toISOString();
   const until = windowEnd.toISOString();
 
   const repoActivity: RepoActivity[] = [];
 
-  for (const repo of ownedNonForks) {
+  for (const repo of eligible) {
     if (repo.pushed_at && new Date(repo.pushed_at) < windowStart) continue;
 
     let commits: CommitSummary[] = [];
     try {
       const raw = await octokit.paginate(octokit.repos.listCommits, {
-        owner: username,
+        owner: repo.owner.login,
         repo: repo.name,
         author: username,
         since,
@@ -87,7 +93,7 @@ export async function fetchActivity(opts: {
     let merged: Array<{ number: number; title: string }> = [];
     try {
       const search = await octokit.search.issuesAndPullRequests({
-        q: `repo:${username}/${repo.name} is:pr is:merged merged:${since}..${until} author:${username}`,
+        q: `repo:${repo.owner.login}/${repo.name} is:pr is:merged merged:${since}..${until} author:${username}`,
         per_page: 30,
       });
       merged = search.data.items.map((p) => ({ number: p.number, title: p.title }));
