@@ -127,12 +127,12 @@ export const resume = {
       location: "Remote",
       mode: "Remote",
       bullets: [
-        "Shipped product features across the stack for a fintech/crypto platform — React/Next.js + TypeScript on the frontend, Node.js services and REST APIs on the backend.",
-        "Drove real-time market and portfolio data using TanStack Query and WebSocket streams, handling caching, optimistic updates, and reconciliation of inconsistent states.",
-        "Owned money-critical flows end to end, defining API contracts with backend and turning product/design requirements into reliable UX.",
+        "Shipped product features across the stack for a crypto/fintech platform — React/Next.js + TypeScript on the frontend, Node.js services and REST APIs on the backend.",
+        "Managed complex async server state with TanStack Query — data fetching, caching, optimistic updates — keeping money-critical screens consistent across flows.",
+        "Owned user-facing flows end to end, defining API contracts with backend and turning product/design requirements into reliable UX.",
         "Cut edge cases and UX friction across the platform's most-used screens, improving overall reliability.",
       ],
-      tech: ["React", "Next.js", "TypeScript", "Node.js", "TanStack Query", "Zustand", "REST APIs", "WebSockets"],
+      tech: ["React", "Next.js", "TypeScript", "Node.js", "TanStack Query", "Zustand", "REST APIs"],
     },
     {
       company: "Valere Realms",
@@ -141,11 +141,11 @@ export const resume = {
       location: "New York, US",
       mode: "Remote",
       bullets: [
-        "Led architecture for a Web3 product: React/Next.js + TypeScript frontend with wallet and smart-contract integration via wagmi/viem, backed by Node.js services and REST/GraphQL APIs.",
-        "Built reusable component systems and on-chain data flows, turning ambiguous product/UX requirements into scalable, maintainable patterns.",
-        "Established clear component boundaries and state ownership, improving maintainability across the team while iterating quickly with design and product.",
+        "Led frontend architecture and built fullstack features for a product team — React/Next.js + TypeScript UIs backed by Node.js services and REST APIs.",
+        "Turned ambiguous product/UX requirements into a reusable component system with clear boundaries and state ownership, improving maintainability across the team.",
+        "Owned user-facing features end to end, iterating quickly with design and product.",
       ],
-      tech: ["React", "Next.js", "TypeScript", "wagmi", "viem", "Node.js", "GraphQL", "REST APIs"],
+      tech: ["React", "Next.js", "TypeScript", "Node.js", "REST APIs"],
     },
     {
       company: "Grandvalira SAETDE",
