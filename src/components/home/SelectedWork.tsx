@@ -1,14 +1,15 @@
 import Link from "next/link";
 
-interface Project {
+interface SelectedRepo {
   slug: string;
   name: string;
-  tagline: string;
-  status: "live" | "archived" | "learning" | "experiment";
+  description: string;
 }
 
-export function SelectedWork({ projects, limit = 4 }: { projects: Project[]; limit?: number }) {
-  const featured = projects.slice(0, limit);
+export function SelectedWork({ repos, limit = 3 }: { repos: SelectedRepo[]; limit?: number }) {
+  const featured = repos.slice(0, limit);
+
+  if (featured.length === 0) return null;
 
   return (
     <section className="mb-16">
@@ -18,30 +19,24 @@ export function SelectedWork({ projects, limit = 4 }: { projects: Project[]; lim
         </h2>
         <Link
           href="/projects"
-          className="font-mono text-[0.6875rem] tracking-[0.05em] text-[var(--text-subtle)] transition-colors hover:text-foreground"
+          className="font-mono text-[0.6875rem] tracking-[0.05em] text-(--text-subtle) transition-colors hover:text-foreground"
         >
           all projects &rarr;
         </Link>
       </header>
 
       <ul className="m-0 list-none p-0">
-        {featured.map((project) => (
-          <li
-            key={project.slug}
-            className="border-b border-border last:border-0"
-          >
+        {featured.map((repo) => (
+          <li key={repo.slug} className="border-b border-border last:border-0">
             <Link
-              href={`/projects/${project.slug}`}
-              className="group grid grid-cols-1 items-baseline gap-1 py-3.5 text-foreground sm:grid-cols-[140px_1fr_auto] sm:gap-4"
+              href={`/projects/${repo.slug}`}
+              className="group grid grid-cols-1 items-baseline gap-1 py-3.5 text-foreground sm:grid-cols-[140px_1fr] sm:gap-4"
             >
-              <span className="font-sans text-[0.9375rem] font-medium text-foreground decoration-[var(--text-subtle)] decoration-1 underline-offset-[0.25em] group-hover:underline">
-                {project.name}
+              <span className="font-sans text-[0.9375rem] font-medium text-foreground decoration-(--text-subtle) decoration-1 underline-offset-[0.25em] group-hover:underline">
+                {repo.name}
               </span>
               <span className="font-serif text-[0.9375rem] leading-[1.45] text-muted-foreground">
-                {project.tagline}
-              </span>
-              <span className="whitespace-nowrap self-start font-mono text-[0.6875rem] uppercase tracking-[0.05em] text-[var(--text-subtle)] sm:self-baseline">
-                {project.status}
+                {repo.description}
               </span>
             </Link>
           </li>
